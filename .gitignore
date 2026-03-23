@@ -1,21 +1,43 @@
+# Maven/Gradle
 target/
 build/
-.idea/
 .gradle/
-.svn/
-classes/*
-*.iml
-*.swp
-*.log
-*.db
-logs/
-.DS_Store
-*/target/**
-*/LOG_*
-web/
-.project
-.settings/
+mvnw
+mvnw.cmd
+
+# IDE
+.idea/
 .vscode/
+.eclipse/
+.settings/
+*.iml
+*.ipr
+*.iws
+.project
 .classpath
 .factorypath
+.clojure/
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Logs
+*.log
+logs/
+LOG_*
+*/LOG_*
+
+# Database
+*.db
+
+# Output
+classes/*
+web/
+
+# Config (uncomment if needed)
 #config/

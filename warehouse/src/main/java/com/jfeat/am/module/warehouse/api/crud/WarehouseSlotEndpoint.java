@@ -21,7 +21,7 @@ import com.jfeat.am.module.warehouse.services.domain.model.WarehouseSlotModel;
 
 import org.springframework.web.bind.annotation.RestController;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 
 /**

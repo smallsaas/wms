@@ -22,7 +22,7 @@ import com.jfeat.am.module.sku.services.crud.model.SkuTagRelationModel;
 
 import org.springframework.web.bind.annotation.RestController;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 
 /**

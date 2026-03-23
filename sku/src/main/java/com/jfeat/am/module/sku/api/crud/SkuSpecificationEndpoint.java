@@ -23,7 +23,7 @@ import com.jfeat.am.module.sku.services.crud.model.SkuSpecificationModel;
 
 import org.springframework.web.bind.annotation.RestController;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.util.ArrayList;
 import java.util.List;
 

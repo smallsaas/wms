@@ -33,7 +33,7 @@ import com.jfeat.am.module.warehouse.services.domain.model.StorageInModel;
 
 import org.springframework.web.bind.annotation.RestController;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.util.Date;
 
 
