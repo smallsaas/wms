@@ -12,7 +12,7 @@ import com.jfeat.am.module.product.services.persistence.model.ProductUnit;
 import com.jfeat.am.module.product.services.crud.service.CRUDProductUnitService;
 import com.jfeat.crud.plus.impl.CRUDServiceSlaveImpl;
 import org.springframework.stereotype.Service;
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 /**
  * <p>

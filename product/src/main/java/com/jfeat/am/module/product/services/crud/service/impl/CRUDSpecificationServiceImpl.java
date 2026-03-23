@@ -11,7 +11,7 @@ import com.jfeat.am.module.product.services.persistence.dao.SpecificationMapper;
 import com.jfeat.am.module.product.services.crud.service.CRUDSpecificationService;
 import com.jfeat.crud.plus.impl.CRUDServiceGroupByImpl;
 import org.springframework.stereotype.Service;
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 import java.util.List;
 

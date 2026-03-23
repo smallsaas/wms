@@ -13,7 +13,7 @@ import com.jfeat.am.module.product.services.persistence.model.Condition;
 import com.jfeat.crud.plus.CRUDObject;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.util.ArrayList;
 import java.util.List;
 

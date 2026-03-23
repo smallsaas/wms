@@ -6,7 +6,7 @@ import com.jfeat.am.module.product.services.crud.service.impl.CRUDSpecificationS
 import com.jfeat.am.module.product.services.persistence.dao.SpecificationMapper;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 /**
  * <p>

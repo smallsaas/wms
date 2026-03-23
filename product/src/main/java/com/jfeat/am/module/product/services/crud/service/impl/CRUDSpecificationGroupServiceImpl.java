@@ -9,7 +9,7 @@ import com.jfeat.am.module.product.services.persistence.dao.SpecificationGroupMa
 import com.jfeat.am.module.product.services.crud.service.CRUDSpecificationGroupService;
 import com.jfeat.crud.plus.impl.CRUDServiceGroupImpl;
 import org.springframework.stereotype.Service;
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 import java.util.List;
 

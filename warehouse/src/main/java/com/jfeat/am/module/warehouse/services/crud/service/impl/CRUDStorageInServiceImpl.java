@@ -15,7 +15,7 @@ import com.jfeat.crud.plus.*;
 import com.jfeat.crud.plus.impl.CRUDServiceOverModelImpl;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 import com.jfeat.am.module.warehouse.services.domain.model.StorageInModel;
 

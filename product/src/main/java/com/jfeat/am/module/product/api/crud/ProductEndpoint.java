@@ -10,6 +10,9 @@ import com.jfeat.crud.base.tips.SuccessTip;
 import com.jfeat.crud.base.tips.Tip;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiParam;
+import io.swagger.annotations.ApiResponse;
+import io.swagger.annotations.ApiResponses;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -24,20 +27,21 @@ import java.math.BigDecimal;
 import com.jfeat.am.module.product.services.domain.service.ProductService;
 import com.jfeat.am.module.product.services.domain.model.ProductRecord;
 import org.springframework.web.bind.annotation.RestController;
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.util.Date;
 
 
 /**
  * <p>
- * api
+ * WMS 产品管理 API
  * </p>
+ * <p>提供产品的增删改查功能，包括产品基本信息、价格、库存等管理</p>
  *
  * @author Code Generator
  * @since 2018-06-19
  */
 @RestController
-@Api("WMS-产品-产品")
+@Api(tags = "WMS-产品管理", description = "产品基础信息管理，包括产品的创建、查询、更新和删除")
 @RequestMapping("/api/product/products")
 public class ProductEndpoint   {
 
@@ -52,8 +56,15 @@ public class ProductEndpoint   {
 
     @BusinessLog(name = "Product", value = "create Product")
     @PostMapping
-    @ApiOperation("新建产品")
-    public Tip createProduct(@RequestBody ProductModel entity) {
+    @ApiOperation(value = "新建产品", notes = "创建一个新的产品，包含产品的基本信息、价格、规格等")
+    @ApiResponses({
+        @ApiResponse(code = 200, message = "创建成功"),
+        @ApiResponse(code = 400, message = "参数错误"),
+        @ApiResponse(code = 409, message = "产品代码已存在")
+    })
+    public Tip createProduct(
+            @ApiParam(value = "产品信息", required = true)
+            @RequestBody ProductModel entity) {
 
         Integer affected = 0;
         try {
@@ -67,15 +78,30 @@ public class ProductEndpoint   {
     }
 
     @GetMapping("/{id}")
-    @ApiOperation("获取某个产品所有的属性")
-    public Tip getProduct(@PathVariable Long id) {
+    @ApiOperation(value = "获取产品详情", notes = "根据产品ID获取产品的完整信息，包括规格、价格、库存等")
+    @ApiResponses({
+        @ApiResponse(code = 200, message = "查询成功"),
+        @ApiResponse(code = 404, message = "产品不存在")
+    })
+    public Tip getProduct(
+            @ApiParam(value = "产品ID", required = true, example = "1")
+            @PathVariable Long id) {
         return SuccessTip.create(productService.productDetails(id));
     }
 
     @BusinessLog(name = "Product", value = "update Product")
     @PutMapping("/{id}")
-    @ApiOperation("修改某个产品")
-    public Tip updateProduct(@PathVariable Long id, @RequestBody ProductModel entity) {
+    @ApiOperation(value = "更新产品", notes = "根据产品ID更新产品信息")
+    @ApiResponses({
+        @ApiResponse(code = 200, message = "更新成功"),
+        @ApiResponse(code = 400, message = "参数错误"),
+        @ApiResponse(code = 404, message = "产品不存在")
+    })
+    public Tip updateProduct(
+            @ApiParam(value = "产品ID", required = true, example = "1")
+            @PathVariable Long id,
+            @ApiParam(value = "产品信息", required = true)
+            @RequestBody ProductModel entity) {
         entity.setId(id);
         entity.setUpdateTime(new Date());
         return SuccessTip.create(productService.updateMaster(entity, null, null, null));
@@ -83,44 +109,84 @@ public class ProductEndpoint   {
 
     @BusinessLog(name = "Product", value = "delete Product")
     @DeleteMapping("/{id}")
-    @ApiOperation("删除某个产品")
-    public Tip deleteProduct(@PathVariable Long id) {
+    @ApiOperation(value = "删除产品", notes = "根据产品ID删除产品")
+    @ApiResponses({
+        @ApiResponse(code = 200, message = "删除成功"),
+        @ApiResponse(code = 404, message = "产品不存在")
+    })
+    public Tip deleteProduct(
+            @ApiParam(value = "产品ID", required = true, example = "1")
+            @PathVariable Long id) {
         return SuccessTip.create(productService.deleteMaster(id,null));
     }
 
     @GetMapping
-    @ApiOperation("产品列表")
+    @ApiOperation(value = "产品列表查询", notes = "分页查询产品列表，支持多条件筛选和排序")
+    @ApiResponses({
+        @ApiResponse(code = 200, message = "查询成功")
+    })
     public Tip queryProducts(Page<ProductRecord> page,
+                             @ApiParam(value = "页码", example = "1")
                              @RequestParam(name = "pageNum", required = false, defaultValue = "1") Integer pageNum,
+                             @ApiParam(value = "每页数量", example = "10")
                              @RequestParam(name = "pageSize", required = false, defaultValue = "10") Integer pageSize,
+                             @ApiParam(value = "产品ID")
                              @RequestParam(name = "id", required = false) Long id,
+                             @ApiParam(value = "产品分类ID")
                              @RequestParam(name = "productCategoryId", required = false) Long productCategoryId,
+                             @ApiParam(value = "产品代码")
                              @RequestParam(name = "productCode", required = false) String productCode,
+                             @ApiParam(value = "产品名称")
                              @RequestParam(name = "name", required = false) String name,
+                             @ApiParam(value = "英文名称")
                              @RequestParam(name = "englishName", required = false) String englishName,
+                             @ApiParam(value = "重量")
                              @RequestParam(name = "weight", required = false) String weight,
+                             @ApiParam(value = "调整成本价")
                              @RequestParam(name = "readjustCostPrice", required = false) BigDecimal readjustCostPrice,
+                             @ApiParam(value = "产品规格")
                              @RequestParam(name = "productStandard", required = false) String productStandard,
+                             @ApiParam(value = "销售价格")
                              @RequestParam(name = "price", required = false) BigDecimal price,
+                             @ApiParam(value = "建议价格")
                              @RequestParam(name = "suggestedPrice", required = false) BigDecimal suggestedPrice,
+                             @ApiParam(value = "成本价格")
                              @RequestParam(name = "costPrice", required = false) BigDecimal costPrice,
+                             @ApiParam(value = "规格说明")
                              @RequestParam(name = "specification", required = false) String specification,
+                             @ApiParam(value = "库存数量")
                              @RequestParam(name = "quantities", required = false) Integer quantities,
+                             @ApiParam(value = "库存成本")
                              @RequestParam(name = "stockCost", required = false) BigDecimal stockCost,
+                             @ApiParam(value = "采购提前期")
                              @RequestParam(name = "purchaseAdvance", required = false) Integer purchaseAdvance,
+                             @ApiParam(value = "状态")
                              @RequestParam(name = "status", required = false) String status,
+                             @ApiParam(value = "排序值")
                              @RequestParam(name = "sortValue", required = false) Integer sortValue,
+                             @ApiParam(value = "搜索关键词")
                              @RequestParam(name = "searchKeyWord", required = false) String searchKeyWord,
+                             @ApiParam(value = "条形码")
                              @RequestParam(name = "barCode", required = false) String barCode,
+                             @ApiParam(value = "创建时间")
                              @RequestParam(name = "createTime", required = false) Date createTime,
+                             @ApiParam(value = "更新时间")
                              @RequestParam(name = "updateTime", required = false) Date updateTime,
+                             @ApiParam(value = "产品描述")
                              @RequestParam(name = "description", required = false) String description,
+                             @ApiParam(value = "扩展字段1")
                              @RequestParam(name = "field1", required = false) String field1,
+                             @ApiParam(value = "体积")
                              @RequestParam(name = "volume", required = false) String volume,
+                             @ApiParam(value = "规格")
                              @RequestParam(name = "spec", required = false) String spec,
+                             @ApiParam(value = "扩展字段4")
                              @RequestParam(name = "field4", required = false) String field4,
+                             @ApiParam(value = "扩展字段5")
                              @RequestParam(name = "field5", required = false) String field5,
+                             @ApiParam(value = "排序字段", example = "createTime")
                              @RequestParam(name = "orderBy", required = false) String orderBy,
+                             @ApiParam(value = "排序方式", example = "ASC", allowableValues = "ASC,DESC")
                              @RequestParam(name = "sort", required = false) String sort) {
         if (orderBy != null && orderBy.length() > 0) {
             if (sort != null && sort.length() > 0) {

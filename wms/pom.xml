@@ -4,44 +4,87 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <artifactId>wms</artifactId>
+    <version>21.0.0</version>
 
+    <!-- upgrade history
+    21.0.0 全面升级至 Java 17
+    - 升级 Java 11 -> Java 17
+    - 升级 Spring Boot 1.5.4 -> 3.4.x
+    - 迁移 javax.* 到 jakarta.*
+    @when 2026-03-02
+    -->
     <properties>
         <skipStandalone>false</skipStandalone>
+        <!--
+            以下版本已由 plat-parent 管理：
+            - java.version = 17
+            - lombok.version = 1.18.36
+            - Spring Boot 版本 = 3.4.0
+        -->
+        <swagger.version>1.6.11</swagger.version>
+        <jakarta.annotation-api.version>2.1.1</jakarta.annotation-api.version>
+        <jakarta.servlet-api.version>6.0.0</jakarta.servlet-api.version>
+        <jakarta.validation-api.version>3.0.2</jakarta.validation-api.version>
     </properties>
 
     <parent>
-        <groupId>com.jfeat</groupId>
-        <artifactId>pom-base</artifactId>
+        <groupId>com.xinzhi.plat</groupId>
+        <artifactId>plat-parent</artifactId>
         <version>1.0.0</version>
         <relativePath/>
     </parent>
 
     <dependencies>
+        <!-- Lombok - 版本由 plat-parent 管理 -->
         <dependency>
-            <groupId>com.jfeat</groupId>
-            <artifactId>product</artifactId>
-            <version>2.0.0</version>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- swagger -->
+        <dependency>
+            <groupId>io.swagger</groupId>
+            <artifactId>swagger-annotations</artifactId>
+            <version>${swagger.version}</version>
+            <optional>true</optional>
         </dependency>
         <dependency>
-            <groupId>com.jfeat</groupId>
-            <artifactId>sku</artifactId>
-            <version>2.0.0</version>
-            <!-- slf4j-simple会和logback冲突 -->
-            <exclusions>
-                <exclusion>
-                    <groupId>org.slf4j</groupId>
-                    <artifactId>slf4j-simple</artifactId>
-                </exclusion>
-            </exclusions>
+            <groupId>io.swagger</groupId>
+            <artifactId>swagger-models</artifactId>
+            <version>${swagger.version}</version>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- Jakarta EE 依赖 (替代 javax.*) -->
+        <dependency>
+            <groupId>jakarta.annotation</groupId>
+            <artifactId>jakarta.annotation-api</artifactId>
+            <version>${jakarta.annotation-api.version}</version>
         </dependency>
         <dependency>
-            <groupId>com.jfeat</groupId>
-            <artifactId>warehouse</artifactId>
-            <version>2.0.0</version>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <version>${jakarta.servlet-api.version}</version>
+            <scope>provided</scope>
         </dependency>
+        <dependency>
+            <groupId>jakarta.validation</groupId>
+            <artifactId>jakarta.validation-api</artifactId>
+            <version>${jakarta.validation-api.version}</version>
+        </dependency>
+
+        <!-- slf4j - 版本由 plat-parent 管理 -->
         <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-api</artifactId>
+        </dependency>
+
+        <!-- springboot test -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
         </dependency>
     </dependencies>
 
@@ -50,15 +93,25 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.6.0</version>
+                <version>3.11.0</version>
                 <configuration>
-                    <source>11</source>
-                    <target>11</target>
+                    <source>17</source>
+                    <target>17</target>
+                    <release>17</release>
+                    <encoding>UTF-8</encoding>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
                 </configuration>
             </plugin>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+                <!-- 版本由 plat-parent 管理 -->
                 <configuration>
                     <skip>${skipStandalone}</skip>
                 </configuration>
@@ -78,7 +131,6 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-deploy-plugin</artifactId>
             </plugin>
-
 
             <plugin>
                 <groupId>com.github.kongchen</groupId>
@@ -109,8 +161,6 @@
                     </execution>
                 </executions>
             </plugin>
-
-
         </plugins>
         <resources>
             <resource>

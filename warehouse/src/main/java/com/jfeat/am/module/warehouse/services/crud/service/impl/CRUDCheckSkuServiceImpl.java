@@ -14,7 +14,7 @@ import com.jfeat.am.module.warehouse.services.crud.service.CRUDCheckSkuService;
 import com.jfeat.crud.plus.impl.CRUDServicePeerImpl;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 /**
  * <p>

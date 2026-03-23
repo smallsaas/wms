@@ -8,7 +8,7 @@ import com.jfeat.am.module.sku.services.persistence.dao.SkuPriceHistoryMapper;
 import com.jfeat.am.module.sku.services.crud.service.CRUDSkuPriceHistoryService;
 import com.jfeat.crud.plus.impl.CRUDServiceOnlyImpl;
 import org.springframework.stereotype.Service;
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 /**
  * <p>

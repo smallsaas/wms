@@ -8,6 +8,9 @@ import com.jfeat.crud.base.tips.SuccessTip;
 import com.jfeat.crud.base.tips.Tip;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiParam;
+import io.swagger.annotations.ApiResponse;
+import io.swagger.annotations.ApiResponses;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -22,18 +25,19 @@ import com.jfeat.am.module.product.services.domain.service.SpecificationGroupSer
 import com.jfeat.am.module.product.services.domain.model.SpecificationGroupRecord;
 import com.jfeat.am.module.product.services.persistence.model.SpecificationGroup;
 import org.springframework.web.bind.annotation.RestController;
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 /**
  * <p>
- * api
+ * WMS 规格组管理 API
  * </p>
+ * <p>提供产品规格组的增删改查功能，规格组用于组织产品的规格项（如颜色组、尺寸组等）</p>
  *
  * @author Code Generator
  * @since 2018-06-19
  */
 @RestController
-@Api("WMS-规格组")
+@Api(tags = "WMS-规格组管理", description = "产品规格组管理，包括规格组的创建、查询、更新和删除")
 @RequestMapping("/api/product/specificationGroups")
 public class SpecificationGroupEndpoint   {
 
@@ -46,8 +50,15 @@ public class SpecificationGroupEndpoint   {
 
     @BusinessLog(name = "SpecificationGroup", value = "create SpecificationGroup")
     @PostMapping
-    @ApiOperation("新加组")
-    public Tip createSpecificationGroup(@RequestBody SpecificationGroup entity) {
+    @ApiOperation(value = "新建规格组", notes = "创建一个新的产品规格组，如颜色组、尺寸组等")
+    @ApiResponses({
+        @ApiResponse(code = 200, message = "创建成功"),
+        @ApiResponse(code = 400, message = "参数错误"),
+        @ApiResponse(code = 409, message = "规格组名称已存在")
+    })
+    public Tip createSpecificationGroup(
+            @ApiParam(value = "规格组信息", required = true)
+            @RequestBody SpecificationGroup entity) {
 
         Integer affected = 0;
         try {
@@ -61,34 +72,65 @@ public class SpecificationGroupEndpoint   {
     }
 
     @GetMapping("/{id}")
-    @ApiOperation("获取组信息")
-    public Tip getSpecificationGroup(@PathVariable Long id) {
+    @ApiOperation(value = "获取规格组详情", notes = "根据规格组ID获取规格组及其子项的详细信息")
+    @ApiResponses({
+        @ApiResponse(code = 200, message = "查询成功"),
+        @ApiResponse(code = 404, message = "规格组不存在")
+    })
+    public Tip getSpecificationGroup(
+            @ApiParam(value = "规格组ID", required = true, example = "1")
+            @PathVariable Long id) {
         return SuccessTip.create(specificationGroupService.getGroupChildren(id));
     }
 
     @BusinessLog(name = "SpecificationGroup", value = "update SpecificationGroup")
     @PutMapping("/{id}")
-    @ApiOperation("修改组信息")
-    public Tip updateSpecificationGroup(@PathVariable Long id, @RequestBody SpecificationGroup entity) {
+    @ApiOperation(value = "更新规格组", notes = "根据规格组ID更新规格组信息")
+    @ApiResponses({
+        @ApiResponse(code = 200, message = "更新成功"),
+        @ApiResponse(code = 400, message = "参数错误"),
+        @ApiResponse(code = 404, message = "规格组不存在")
+    })
+    public Tip updateSpecificationGroup(
+            @ApiParam(value = "规格组ID", required = true, example = "1")
+            @PathVariable Long id,
+            @ApiParam(value = "规格组信息", required = true)
+            @RequestBody SpecificationGroup entity) {
         entity.setId(id);
         return SuccessTip.create(specificationGroupService.updateGroup(entity));
     }
 
     @BusinessLog(name = "SpecificationGroup", value = "delete SpecificationGroup")
         @DeleteMapping("/{id}")
-        @ApiOperation("删除组信息")
-        public Tip deleteSpecificationGroup(@PathVariable Long id) {
+        @ApiOperation(value = "删除规格组", notes = "根据规格组ID删除规格组及其所有子项")
+        @ApiResponses({
+            @ApiResponse(code = 200, message = "删除成功"),
+            @ApiResponse(code = 404, message = "规格组不存在"),
+            @ApiResponse(code = 409, message = "规格组正在使用中，无法删除")
+        })
+        public Tip deleteSpecificationGroup(
+                @ApiParam(value = "规格组ID", required = true, example = "1")
+                @PathVariable Long id) {
             return SuccessTip.create(specificationGroupService.deleteGroup(id));
         }
 
         @GetMapping
-        @ApiOperation("组列表")
+        @ApiOperation(value = "规格组列表查询", notes = "分页查询规格组列表，支持条件筛选和排序")
+        @ApiResponses({
+            @ApiResponse(code = 200, message = "查询成功")
+        })
         public Tip querySpecificationGroups(Page<SpecificationGroupRecord> page,
+                                            @ApiParam(value = "页码", example = "1")
                                             @RequestParam(name = "pageNum", required = false, defaultValue = "1") Integer pageNum,
+                                            @ApiParam(value = "每页数量", example = "10")
                                             @RequestParam(name = "pageSize", required = false, defaultValue = "10") Integer pageSize,
+                                            @ApiParam(value = "规格组ID")
                                             @RequestParam(name = "id", required = false) Long id,
+                                            @ApiParam(value = "规格组名称")
                                             @RequestParam(name = "groupName", required = false) String groupName,
+                                            @ApiParam(value = "排序字段", example = "createTime")
                                             @RequestParam(name = "orderBy", required = false) String orderBy,
+                                            @ApiParam(value = "排序方式", example = "ASC", allowableValues = "ASC,DESC")
                                             @RequestParam(name = "sort", required = false) String sort) {
             if (orderBy != null && orderBy.length() > 0) {
                 if (sort != null && sort.length() > 0) {

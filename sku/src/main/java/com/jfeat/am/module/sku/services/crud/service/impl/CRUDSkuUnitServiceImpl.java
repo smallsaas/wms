@@ -9,7 +9,7 @@ import com.jfeat.am.module.sku.services.crud.service.CRUDSkuUnitService;
 import com.jfeat.crud.plus.impl.CRUDServiceSlaveImpl;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 /**
  * <p>

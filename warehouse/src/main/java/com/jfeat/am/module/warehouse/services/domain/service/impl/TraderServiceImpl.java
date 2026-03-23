@@ -9,7 +9,7 @@ import com.jfeat.am.module.warehouse.services.persistence.model.Trader;
 import com.jfeat.crud.base.request.Ids;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 import com.jfeat.am.module.warehouse.services.persistence.dao.TraderMapper;
 import org.springframework.transaction.annotation.Transactional;

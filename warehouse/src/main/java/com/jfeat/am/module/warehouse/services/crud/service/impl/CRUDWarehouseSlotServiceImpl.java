@@ -12,7 +12,7 @@ import com.jfeat.crud.base.request.Ids;
 import com.jfeat.crud.plus.CRUDFilter;
 import com.jfeat.crud.plus.impl.CRUDServiceSlaveImpl;
 import org.springframework.stereotype.Service;
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 import java.util.List;
 

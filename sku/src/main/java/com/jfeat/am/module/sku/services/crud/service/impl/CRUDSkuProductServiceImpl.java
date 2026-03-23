@@ -12,7 +12,7 @@ import com.jfeat.crud.plus.FIELD;
 import com.jfeat.crud.plus.impl.CRUDServiceOverModelImpl;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 import com.jfeat.am.module.sku.services.crud.model.SkuProductModel;
 
